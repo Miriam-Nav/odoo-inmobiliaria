@@ -1,0 +1,9 @@
+<odoo>
+  <data>
+    <menuitem id="inmobiliaria_menu_root" name="Inmobiliaria">
+        <menuitem id="inmobiliaria_menu_management" name="Gestión">
+            <menuitem id="inmobiliaria_menu_properties" name="Propiedades" action="action_inmobiliaria_property"/>
+        </menuitem>
+    </menuitem>
+  </data>
+</odoo>
