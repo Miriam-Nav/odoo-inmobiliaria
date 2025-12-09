@@ -8,7 +8,6 @@ class Property(models.Model):
     def _default_date_availability(self):
         return date.today() + timedelta(days=90)
 
-
     name = fields.Char(string="Nombre", required=True)
     description = fields.Text(string="Descripción")
     postcode = fields.Char(string="Código postal")
