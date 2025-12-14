@@ -12,6 +12,9 @@
     'data': [
         'security/ir.model.access.csv',
         'views/inmobiliaria_property_views.xml',
+        'views/inmobiliaria_property_type_views.xml',
+        'views/inmobiliaria_property_tag_views.xml',
+        'views/inmobiliaria_property_offer_views.xml',
         'views/inmobiliaria_menus.xml',
     ],
     # data files containing optionally loaded demonstration data

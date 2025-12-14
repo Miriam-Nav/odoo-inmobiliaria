@@ -1,0 +1,107 @@
+<odoo>
+  <data>
+
+    <!-- Acción -->
+    <record id="action_inmobiliaria_property" model="ir.actions.act_window">
+      <field name="name">Propiedades</field>
+      <field name="res_model">inmobiliaria.property</field>
+      <field name="view_mode">list,form</field>
+      <field name="view_id" ref="view_inmobiliaria_property_list"/>
+      <field name="search_view_id" ref="view_inmobiliaria_property_search"/>
+    </record>
+
+    <!-- Vista tipo búsqueda -->
+    <record id="view_inmobiliaria_property_search" model="ir.ui.view">
+      <field name="name">inmobiliaria.property.search</field>
+      <field name="model">inmobiliaria.property</field>
+      <field name="arch" type="xml">
+        <search string="Buscar Propiedades">
+          <field name="name"/>
+          <field name="postcode"/>
+          <field name="expected_price"/>
+          <field name="bedrooms"/>
+          <field name="living_area"/>
+          <field name="facades"/>
+          <filter name="available" string="Disponibles" domain="[('state','in',['new','offer_received'])]"/>
+          <filter name="group_postcode" string="Agrupar por Código Postal" context="{'group_by':'postcode'}"/>
+        </search>
+      </field>
+    </record>
+
+    <!-- Vista tipo lista -->
+    <record id="view_inmobiliaria_property_list" model="ir.ui.view">
+      <field name="name">inmobiliaria.property.list</field>
+      <field name="model">inmobiliaria.property</field>
+      <field name="arch" type="xml">
+        <list string="Propiedades">
+          <field name="name"/>
+          <field name="postcode"/>
+          <field name="bedrooms"/>
+          <field name="living_area"/>
+          <field name="expected_price"/>
+          <field name="selling_price"/>
+          <field name="date_availability"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- Vista tipo formulario -->
+    <record id="view_inmobiliaria_property_form" model="ir.ui.view">
+      <field name="name">inmobiliaria.property.form</field>
+      <field name="model">inmobiliaria.property</field>
+      <field name="arch" type="xml">
+        <form string="Propiedad">
+          <sheet>
+            
+            <group>
+              <div class="oe_title">
+                <h1><field name="name"/></h1>
+              </div>
+            </group>
+            <group>
+              <field name="tag_ids" widget="many2many_tags" nolabel="1"/>
+            </group>
+            <group>
+              <group>
+                <field name="property_type_id"/>
+                <field name="postcode"/>
+                <field name="date_availability"/>
+              </group>
+              <group>
+                <field name="expected_price"/>
+                <field name="best_price"/>
+                <field name="selling_price" readonly="1"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Descripción">
+                <group>
+                  <field name="description"/>
+                  <field name="bedrooms"/>
+                  <field name="living_area"/>
+                  <field name="facades"/>
+                  <field name="garage"/>
+                  <field name="garden"/>
+                  <field name="garden_area"/>
+                  <field name="garden_orientation"/>
+                  <field name="total_area"/>
+                </group>
+              </page>
+              <page string="Ofertas" name="offers">
+                <field name="offer_ids">
+                </field>
+              </page>
+
+              <page string="Otra información">
+                <group>
+                  <field name="buyer_id"/>
+                  <field name="salesperson_id"/>
+                </group>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>
