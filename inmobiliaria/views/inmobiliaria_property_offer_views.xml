@@ -5,12 +5,15 @@
       <field name="name">inmobiliaria.property.offer.list</field>
       <field name="model">inmobiliaria.property.offer</field>
       <field name="arch" type="xml">
-        <list string="Ofertas">
+        <list string="Ofertas" editable="bottom"
+            decoration-danger="status == 'refused'"
+            decoration-success="status == 'accepted'">
           <field name="price"/>
           <field name="partner_id"/>
           <field name="validity"/>
           <field name="date_deadline"/>
-          <field name="status"/>
+          <button name="action_accept_offer" type="object" string="Aceptar"/> 
+          <button name="action_refuse_offer" type="object" string="Rechazar"/> 
         </list>
       </field>
     </record>

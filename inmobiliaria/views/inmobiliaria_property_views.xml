@@ -1,15 +1,6 @@
 <odoo>
   <data>
 
-    <!-- Acción -->
-    <record id="action_inmobiliaria_property" model="ir.actions.act_window">
-      <field name="name">Propiedades</field>
-      <field name="res_model">inmobiliaria.property</field>
-      <field name="view_mode">list,form</field>
-      <field name="view_id" ref="view_inmobiliaria_property_list"/>
-      <field name="search_view_id" ref="view_inmobiliaria_property_search"/>
-    </record>
-
     <!-- Vista tipo búsqueda -->
     <record id="view_inmobiliaria_property_search" model="ir.ui.view">
       <field name="name">inmobiliaria.property.search</field>
@@ -20,7 +11,7 @@
           <field name="postcode"/>
           <field name="expected_price"/>
           <field name="bedrooms"/>
-          <field name="living_area"/>
+          <field name="living_area" filter_domain="[('living_area', '>=', self)]"/>
           <field name="facades"/>
           <filter name="available" string="Disponibles" domain="[('state','in',['new','offer_received'])]"/>
           <filter name="group_postcode" string="Agrupar por Código Postal" context="{'group_by':'postcode'}"/>
@@ -33,7 +24,10 @@
       <field name="name">inmobiliaria.property.list</field>
       <field name="model">inmobiliaria.property</field>
       <field name="arch" type="xml">
-        <list string="Propiedades">
+        <list string="Propiedades" 
+            decoration-success="state == 'offer_received'"
+            decoration-bf="state == 'offer_accepted'"
+            decoration-muted="state == 'sold'">
           <field name="name"/>
           <field name="postcode"/>
           <field name="bedrooms"/>
@@ -41,9 +35,52 @@
           <field name="expected_price"/>
           <field name="selling_price"/>
           <field name="date_availability"/>
+          <field name="state"/>
         </list>
       </field>
     </record>
+
+    <!-- Vista tipo kanban -->
+    <record id="view_inmobiliaria_property_kanban" model="ir.ui.view">
+      <field name="name">inmobiliaria.property.kanban</field>
+      <field name="model">inmobiliaria.property</field>
+      <field name="arch" type="xml">
+        <kanban default_group_by="property_type_id">
+          <field name="state"/>
+          <field name="expected_price"/>
+          <field name="best_price"/>
+          <field name="selling_price"/>
+          <field name="tag_ids"/>
+          <templates>
+            <t t-name="card">
+              <div class="oe_kanban_card">
+
+                <strong><field name="name"/></strong>
+
+                <div>
+                  <span>Expected: </span>
+                  <field name="expected_price"/>
+                </div>
+
+                <div t-if="record.state.raw_value == 'offer_received'">
+                  <span>Best offer: </span>
+                  <field name="best_price"/>
+                </div>
+
+                <div t-if="record.state.raw_value == 'offer_accepted'">
+                  <span>Selling price: </span>
+                  <field name="selling_price"/>
+                </div>
+
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+
+              </div>
+            </t>
+          </templates>
+        </kanban>
+      </field>
+    </record>
+
 
     <!-- Vista tipo formulario -->
     <record id="view_inmobiliaria_property_form" model="ir.ui.view">
@@ -51,21 +88,29 @@
       <field name="model">inmobiliaria.property</field>
       <field name="arch" type="xml">
         <form string="Propiedad">
+          <header>
+              <button name="action_cancel_property" string="Cancelar" type="object"
+                invisible="state in ['sold', 'canceled']"/>
+              <button name="action_sold_property" string="Vender" type="object"
+                invisible="state in ['offer_accepted', 'sold', 'canceled']"/>
+              <button name="action_sold_property" string="Vender" type="object"
+                invisible="state != 'offer_accepted'"/>
+              <field name="state" widget="statusbar" statusbar_visible="new,offer_received,offer_accepted,sold"/>
+          </header>
           <sheet>
-            
             <group>
               <div class="oe_title">
                 <h1><field name="name"/></h1>
               </div>
             </group>
             <group>
-              <field name="tag_ids" widget="many2many_tags" nolabel="1"/>
+              <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" nolabel="1"/>
             </group>
             <group>
               <group>
-                <field name="property_type_id"/>
+                <field name="property_type_id" options= "{'no_create': true, 'no_open': true}"/>
                 <field name="postcode"/>
-                <field name="date_availability"/>
+                <field name="date_availability" optional="hide"/>
               </group>
               <group>
                 <field name="expected_price"/>
@@ -82,14 +127,13 @@
                   <field name="facades"/>
                   <field name="garage"/>
                   <field name="garden"/>
-                  <field name="garden_area"/>
-                  <field name="garden_orientation"/>
+                  <field name="garden_area" invisible="not garden"/>
+                  <field name="garden_orientation" invisible="not garden"/>
                   <field name="total_area"/>
                 </group>
               </page>
               <page string="Ofertas" name="offers">
-                <field name="offer_ids">
-                </field>
+                <field name="offer_ids"/>
               </page>
 
               <page string="Otra información">

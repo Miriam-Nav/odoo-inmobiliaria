@@ -6,15 +6,15 @@
       <!-- Anuncios -->
       <menuitem id="inmobiliaria_menu_advertisements" name="Anuncios">
         <menuitem id="inmobiliaria_property_menu_action" name="Propiedades"
-                  action="action_inmobiliaria_property"/>
+                  action="inmobiliaria.action_inmobiliaria_property"/>
       </menuitem>
       
       <!-- Configuración -->
       <menuitem id="inmobiliaria_menu_settings" name="Configuración">
         <menuitem id="inmobiliaria_type_menu_action" name="Tipos de Propiedad"
-                  action="action_inmobiliaria_type_property"/>
+                  action="inmobiliaria.action_inmobiliaria_type_property"/>
         <menuitem id="inmobiliaria_tag_menu_action" name="Etiquetas"
-                  action="action_inmobiliaria_tag_property"/>
+                  action="inmobiliaria.action_inmobiliaria_tag_property"/>
       </menuitem>
     
     </menuitem>

@@ -1,27 +1,32 @@
 <odoo>
   <data>
 
-    <!-- Acción para tipos de propiedad -->
-    <record id="action_inmobiliaria_tag_property" model="ir.actions.act_window">
-      <field name="name">Etiquetas</field>
-      <field name="res_model">inmobiliaria.property.tag</field>
-      <field name="view_mode">list,form</field>
-    </record>
-
     <!-- Vista formulario -->
-    <record id="view_inmobiliaria_property_type_form" model="ir.ui.view">
+    <record id="view_inmobiliaria_property_tag_form" model="ir.ui.view">
       <field name="name">inmobiliaria.property.tag.form</field>
       <field name="model">inmobiliaria.property.tag</field>
       <field name="arch" type="xml">
-        <form string="Tipo de Propiedad">
+        <form string="Etiqueta">
           <sheet>
             <group>
               <field name="name"/>
+              <field name="color"/>
             </group>
           </sheet>
         </form>
       </field>
     </record>
 
+    <!-- Vista lista -->
+    <record id="view_inmobiliaria_property_tag_list" model="ir.ui.view">
+      <field name="name">inmobiliaria.property.tag.list</field>
+      <field name="model">inmobiliaria.property.tag</field>
+      <field name="arch" type="xml">
+        <list string="Etiqueta" editable="bottom">
+          <field name="name"/>
+          <field name="color"/>
+        </list>
+      </field>
+    </record>
   </data>
 </odoo>
